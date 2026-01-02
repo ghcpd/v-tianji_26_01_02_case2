@@ -1,0 +1,105 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/README.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUES.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUES.md#51-51), lines 51 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/config.yml)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PULL_REQUESTS.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PULL_REQUESTS.md#51-51), lines 51 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/DISCUSSIONS.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PROJECT_BOARD.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/MILESTONES.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/RELEASE_NOTES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/CLOSED_ISSUES.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/package.json)
+
+### Inconsistent Label Usage and Taxonomy
+
+**Issue Title:** Standardize Issue and Pull Request Labels for Consistency
+
+**Issue Description:** The repository currently uses multiple inconsistent label formats (e.g., "bug" vs. "type:bug", "good first issue" vs. "good-first-issue", "help wanted" vs. "help-wanted") across issues and PRs, leading to confusion in triage and search. This organic evolution has created a fragmented taxonomy that makes it difficult for contributors to understand label meanings and for maintainers to filter effectively. We need a standardized label schema with clear definitions and automated enforcement.
+
+**Reference:** LABELS.md documents variations like "bug" (issues #1, #8) vs. "type:bug" (issues #3, #10), and ISSUE_PATTERNS.md notes core maintainers use "type:bug" while community uses "bug", indicating implicit practices without formal guidelines.
+
+### Undocumented Architectural and Process Decisions
+
+**Issue Title:** Establish Architecture Decision Records (ADRs) for Key Project Decisions
+
+**Issue Description:** Critical decisions about technology choices, feature scopes, and processes are frequently referenced in PR discussions and issues but lack formal documentation. This creates knowledge silos where only long-time contributors understand historical context, making it hard for new maintainers and contributors to make informed decisions. We should implement ADRs to capture and maintain these decisions transparently.
+
+**Reference:** DISCUSSIONS.md lists undocumented decisions including state management choice (Zustand vs. Redux, referenced in PR #6), search library avoidance (PR #3), and theme persistence (PR #2), with many noting "not documented" or referencing closed/unaccessible issues.
+
+### Inconsistent Issue Lifecycle Management
+
+**Issue Title:** Define Clear Processes for Issue and Milestone Lifecycle Management
+
+**Issue Description:** Issues remain in active milestones after closure, project boards show inconsistent status tracking, and there's no standardized process for moving issues through states or removing them from tracking. This leads to cluttered views and unclear prioritization, with some high-priority issues languishing while others get quick attention based on unwritten rules.
+
+**Reference:** MILESTONES.md shows closed issues (#3, #8, #14) still listed in active milestones with notes about "tracking purposes," and PROJECT_BOARD.md indicates issues marked "Done" but remaining in milestones, plus inconsistent tracking of actual work status.
+
+### Lack of Formal Release and Documentation Practices
+
+**Issue Title:** Implement Structured Release Notes and Version Management Process
+
+**Issue Description:** The repository lacks formal release notes and a defined release process, with RELEASE_NOTES.md explicitly noting it's empty and previous releases weren't documented. This makes it difficult for users to understand changes and for contributors to track project evolution, potentially leading to support issues and unclear expectations.
+
+**Reference:** RELEASE_NOTES.md states "Previous releases did not have formal release notes documented here," and package.json lacks release-related scripts, indicating no automated or standardized versioning/release workflow.
+
+### Implicit Contributor Onboarding and Triage Practices
+
+**Issue Title:** Document and Standardize Issue Triage and Contributor Response Guidelines
+
+**Issue Description:** Issue handling follows unwritten patterns where response times and closure decisions vary based on contributor status, label usage, and implicit rules rather than documented policies. New contributors face inconsistent experiences, with some issues closed quickly as "invalid" while others languish, creating barriers to community growth.
+
+**Reference:** ISSUE_PATTERNS.md describes "Quick Close Pattern" for issues without templates or from new contributors, "Unwritten Rules" like closing duplicates immediately, and varying response times based on labels (critical within hours, good first issue within days), with CLOSED_ISSUES.md noting patterns like "good first issue" items from new contributors waiting longer.
