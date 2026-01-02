@@ -1,0 +1,228 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/final_prompt.txt)
+
+Now let me check the directory structure more thoroughly to see if there are any GitHub-related templates or configuration files: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2)
+
+Let me check the .github directory for issue templates and workflows: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github)
+
+Excellent. Let me read these governance-related files to understand the current state: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUES.md#1-1), lines 1 to 200
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PULL_REQUESTS.md#1-1), lines 1 to 200
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_PATTERNS.md)
+
+Let me check the remaining files: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/DISCUSSIONS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/CLOSED_ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/MILESTONES.md)
+
+Let me also check the issue templates: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/config.yml)
+
+Perfect! Now I have comprehensive context. Let me analyze the governance and collaboration issues I've identified and create example meta-level issues that could be opened.
+
+## Meta-level Collaboration & Governance Issues
+
+Based on my review of the repository, I've identified several significant governance and collaboration problems. Here are example meta-level issues that could be opened:
+
+---
+
+### **1. Inconsistent Label Schema Undermines Triage Efficiency**
+
+**Issue Title:** Standardize issue label taxonomy and update all existing issues
+
+**Issue Description:**
+
+The repository uses multiple conflicting label formats for the same category:
+
+- **Bug labels:** `bug`, `type:bug`, `defect` (used inconsistently across issues)
+- **Good First Issue:** `good first issue` vs `good-first-issue` (both variants appear)
+- **Help Wanted:** `help wanted` vs `help-wanted` (inconsistent hyphenation)
+- **Feature types:** `feature`, `feature-request`, `enhancement` (three distinct meanings unclear)
+- **Priority:** Only selective use of `priority-high` and `critical` without standardized scheme
+
+**Repository Signals:**
+
+- LABELS.md documents the inconsistency explicitly
+- ISSUES.md shows issues with `priority-high`, `critical`, and no priority labels used interchangeably
+- ISSUE_PATTERNS.md notes core maintainers use `type:bug` while community contributors use `bug`
+- Label format inconsistency creates friction in triage workflows and makes automation difficult
+
+---
+
+### **2. Architectural Decisions Scattered Across Closed Issues and Meeting Notes**
+
+**Issue Title:** Establish architecture decision record (ADR) process and document existing decisions
+
+**Issue Description:**
+
+Critical architectural decisions lack formal documentation:
+
+- **State Management:** Decision to use Zustand (referenced in PR #6) documented only in a closed issue #23
+- **Search Library:** Decision against external library exists but location is "previous discussion (not documented)"
+- **Theme Persistence:** Scattered across closed issue #45
+- **Drag & Drop Library:** Decision to use `react-beautiful-dnd` despite maintenance concerns not formally documented (PR #11)
+- **Component Structure:** Implemented as feature-based folders per "architecture meeting" with unknown documentation location
+
+New contributors and reviewers cannot find the reasoning behind these decisions, leading to repeated discussions in PRs.
+
+**Repository Signals:**
+
+- DISCUSSIONS.md lists 8 architectural decisions with locations marked "not documented", "architecture meeting", or "closed issue"
+- PR discussions show contributors asking "Where is this documented?" and "Where was this discussed?" repeatedly
+- Decisions are being made but the rationale exists only in tribal knowledge
+
+---
+
+### **3. "Good First Issue" and "Help Wanted" Labels Don't Correlate with Actual Engagement**
+
+**Issue Title:** Re-evaluate new contributor onboarding signals—labels aren't matching actual response patterns
+
+**Issue Description:**
+
+Labels intended to invite community contribution are not reliably signaling opportunity:
+
+- Issue #4 (Improve search performance) has `help wanted` but remains open for months
+- Issue #6 (Add task categories) has `good first issue` label but no faster initial response
+- ISSUE_PATTERNS.md documents that "issues from first-time contributors often wait longer" despite labels
+
+This suggests either:
+1. These labels aren't discoverable or aren't being acted upon
+2. The repository isn't set up to reliably support new contributor workflow
+3. Core maintainers aren't monitoring these signals
+
+**Repository Signals:**
+
+- CLOSED_ISSUES.md notes: "`good first issue` labeled items from new contributors often wait longer for initial response"
+- ISSUE_PATTERNS.md states: "Help wanted issues often wait for community contributions"
+- Multiple issues with these labels remain stalled in v2.0 milestone with no clear next steps
+
+---
+
+### **4. Guidelines Exist but Aren't Enforced; Unwritten Rules Drive Triage**
+
+**Issue Title:** Formalize issue triage process and decision criteria
+
+**Issue Description:**
+
+The repository has written contribution guidelines in CONTRIBUTING.md that state "Issue templates are available but not strictly required. Use your best judgment when creating issues." This creates ambiguity. Meanwhile, actual triage follows undocumented patterns:
+
+- Duplicate issues are closed immediately (no template required)
+- Feature requests without use cases are often closed
+- Bug reports without reproduction steps are asked for more info, then closed if no response
+- Issues referencing closed issues are sometimes ignored
+- PRs that don't follow guidelines are still merged if the code is good
+
+**Repository Signals:**
+
+- CONTRIBUTING.md explicitly states templates are "not strictly required"
+- ISSUE_PATTERNS.md documents unwritten rules: "Based on historical patterns: 1. Duplicate issues are closed immediately 2. Feature requests without use cases are often closed..." etc.
+- This creates inconsistency in how issues are handled and makes the process opaque to new contributors
+
+---
+
+### **5. Milestone and Roadmap Are Decoupled from PR Reality**
+
+**Issue Title:** Implement milestone governance—clarify what v1.0, v1.1, and v2.0 actually mean
+
+**Issue Description:**
+
+Milestones are defined but don't effectively organize work:
+
+- v1.0 milestone is marked "Active" with due date 2024-03-31 (past date) and contains both open AND closed issues
+- Some issues appear in multiple milestones (#4, #15) with unclear priority
+- v2.0 milestone is "Planning" with due date "TBD"—19 issues assigned but no clear acceptance criteria
+- MILESTONES.md notes closed issues remain in milestone "for tracking purposes" but this doesn't explain what that means
+- No correlation between milestone assignments and actual PR activity
+
+**Repository Signals:**
+
+- MILESTONES.md shows v1.0 has been "Active" past its due date with no status update
+- Closed issues lingering in milestones create visual clutter and suggest milestones aren't maintained
+- v2.0 has 7 issues but 19 are "assigned" with inconsistent structure
+
+---
+
+### **6. No Documented Process for Reconciling Design-Decision Conflicts in PRs**
+
+**Issue Title:** Create RFC/decision-making process for architectural disagreements
+
+**Issue Description:**
+
+PRs show recurring disagreement about implementation approach, but no formal decision process exists:
+
+- PR #2: Maintainers agree on localStorage approach for theme persistence, but contributor doesn't know this was "decided in issue #45" (now closed)
+- PR #3: Debate over search library approach invokes "we discussed this before" with no documentation
+- PR #11: Developer asks "Should we use @dnd-kit instead?" triggering response "we already discussed this" without traceable documentation
+- PR #10: Accessibility testing approach mentioned as "we decided" but not documented in code or design
+
+When decisions are made only in conversations (issues, Slack, meetings), new contributors and reviewers re-litigate the same issues.
+
+**Repository Signals:**
+
+- DISCUSSIONS.md itself is a record that "key decisions are scattered across issues and PRs"
+- PR discussions consistently show: `@dev1: "Where is this documented?"`
+- No ADR (Architecture Decision Records) structure exists for the project
+
+---
+
+## Summary
+
+The repository exhibits three core governance patterns:
+
+1. **Formalized Artifacts Are Present But Inconsistent** — Templates exist; labels are defined; milestones are created. But they're used inconsistently, making them unreliable signals.
+
+2. **Decisions Are Made Verbally and Scattered** — Important architectural and policy decisions live in closed issues, past pull requests, and undocumented meetings. This creates a "tribal knowledge" culture where institutional memory depends on a few maintainers.
+
+3. **Unwritten Rules Supersede Written Guidelines** — The CONTRIBUTING.md says templates are optional, and actual triage follows undocumented heuristics documented only in internal notes. This makes the process opaque and inconsistent for newcomers.
+
+These issues don't prevent the project from functioning, but they create friction for growing teams and make scaling contributions difficult.
