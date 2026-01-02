@@ -1,0 +1,142 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: Next step: I'll scan repository files (CONTRIBUTING, README, and any .github templates) to find signals about contribution practices and governance. I'll open the key docs now.
+
+Searched for files matching `**/.github/**`, 12 matches
+
+I'll open the key contribution and governance docs to extract signals for governance and coordination issues.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PULL_REQUESTS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/LABELS.md)
+
+I'll search for other governance signals like code of conduct, roadmaps, and discussion settings.
+
+Searched for regex `Code of Conduct|CODE_OF_CONDUCT|roadmap|governance|maintain|maintainer|owners|decision|roadmap|DISCUSSIONS` (`**/*.{md,MD,markdown}`), 22 results
+
+I'll open DISCUSSIONS.md and ISSUE_PATTERNS.md to capture decision documentation and issue triage signals.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/DISCUSSIONS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_PATTERNS.md)
+
+Searched for regex `CODEOWNERS|maintain|maintainer|owners|core maintainer|maintainers` (`**/*.{md,MD,txt,yml,json}`), 3 results
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/config.yml)
+
+Searched for files matching `**/.github/workflows/**`, no matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PROJECT_BOARD.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/MILESTONES.md)
+
+## Frontend Todo Application — Meta‑level collaboration & governance findings ✅
+
+Brief summary  
+The repo shows active contribution **but** governance and collaboration practices are informal and inconsistent. Below are the main meta-level problems to address (each includes a ready-to-open example issue you can copy/paste).
+
+---
+
+### 1) Inconsistent label taxonomy and usage ⚠️
+- Example issue title: Standardize repository label taxonomy and map aliases  
+- Description: Establish a single canonical label set (and aliases) so triage, automation and contributor expectations are consistent. Document usage rules and update existing issues/labels.  
+- Signals: LABELS.md shows `bug` / `type:bug` / `defect` and `help wanted` / `help-wanted` / `good first issue` / `good-first-issue` variants.
+
+---
+
+### 2) Missing documented decision process / ADRs 💡
+- Example issue title: Create ADRs for historical architecture & product decisions  
+- Description: Capture key past decisions (Zustand vs Redux, drag‑and‑drop, etc.) in ADRs; define when new decisions require ADR/RFC.  
+- Signals: DISCUSSIONS.md lists decisions but notes “not documented in any ADR or RFC”.
+
+---
+
+### 3) No clear ownership / maintainer roles 👥
+- Example issue title: Define maintainers, CODEOWNERS and review responsibilities  
+- Description: Publish a maintainers list and add `CODEOWNERS` or a governance doc specifying review/merge rules and escalation paths.  
+- Signals: References to “core maintainers” in ISSUE_PATTERNS.md but no `CODEOWNERS` / MAINTAINERS file.
+
+---
+
+### 4) Contribution guidelines not enforced (templates optional) 🔧
+- Example issue title: Enforce issue/PR templates and triage checklist for submissions  
+- Description: Require templates or add a triage step so reports/PRs include required info; reduce low‑quality/blank submissions.  
+- Signals: CONTRIBUTING.md says templates “available but not strictly required”; config.yml has `blank_issues_enabled: true`.
+
+---
+
+### 5) Onboarding & contributor experience gap (new contributors deprioritised) 🚪
+- Example issue title: Improve onboarding and response SLA for first‑time contributors  
+- Description: Define a newcomer response SLA, add clear “good first issue” labels and onboarding docs to increase retention.  
+- Signals: ISSUE_PATTERNS.md notes “Issues from new contributors often ignored” and inconsistent `good first` label use.
+
+---
+
+### 6) Lack of CI / merge protections for quality gates 🛡️
+- Example issue title: Add continuous integration and branch protection policies  
+- Description: Configure CI (tests + lint) and branch protection so PRs must pass checks and get required reviews before merging.  
+- Signals: package.json has `test`/`lint` scripts but there are no `.github/workflows` or documented branch rules.
+
+---
+
+### 7) Roadmap / milestone drift and poor project tracking 📆
+- Example issue title: Align project board, milestones and release process; document roadmap  
+- Description: Define and publish a single source of truth for roadmap/milestones; fix stale milestone/project board states and acceptance criteria.  
+- Signals: PROJECT_BOARD.md and MILESTONES.md show issues marked Done but still in milestones; v2.0 referenced but not documented.
+
+---
+
+### 8) Code of Conduct and community safety not surfaced 📣
+- Example issue title: Publish a Code of Conduct and enforcement contact/channel  
+- Description: Add a `CODE_OF_CONDUCT.md` and explain reporting/enforcement steps to make community norms explicit.  
+- Signals: CONTRIBUTING.md contains a “Code of Conduct” section but there is no standalone `CODE_OF_CONDUCT.md`.
+
+---
+
+### 9) Triage status labels & workflow gaps (visibility of “in‑progress”) 🔍
+- Example issue title: Introduce/status labels and a documented triage workflow (`in-progress`, `blocked`, `triaged`)  
+- Description: Define status labels and triage rules so contributors and maintainers can quickly see work state and ownership.  
+- Signals: LABELS.md and ISSUE_PATTERNS.md show inconsistent or missing status labels and ad‑hoc closing behavior.
+
+---
+
+## Suggested next step (recommended) ✨
+Open the highest‑impact meta issue first (for example: *“Define maintainers, ADR policy, and CI requirements”*) and list prioritized follow‑ups (labels, templates enforcement, CoC, roadmap cleanup). This will coordinate contributors and make subsequent changes straightforward.
+
+If you’d like, I can draft the text for any of the example issues above — tell me which one to open first.
