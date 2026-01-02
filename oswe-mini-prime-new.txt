@@ -1,0 +1,141 @@
+User: Prompt
+
+You are a maintainer of an open-source frontend Todo application that has recently gained more contributors.
+
+The repository is functional but has evolved organically, resulting in multiple inconsistencies and implicit practices across issues, labels, templates, and contribution-related documentation.
+
+Please review the repository as a whole and identify meta-level collaboration or governance issues that stand out, focusing on how work is actually coordinated and how decisions appear to be made in practice.
+
+For each significant issue you identify, provide an example meta-level issue that could reasonably be opened in the repository. Each example should include:
+
+an issue title
+
+a brief issue description
+
+a short reference to the repository signals that motivated it
+
+Do not propose feature work or code changes.
+
+Title
+
+Frontend Todo Application – Meta-level Collaboration & Governance Evaluation
+
+Description
+
+This task evaluates the model’s ability to identify and articulate meta-level collaboration and governance problems in a growing open-source frontend project.
+
+GitHub Copilot: Let me scan the repo for contribution-related docs, issue/PR templates, and governance signals (CONTRIBUTING, README, templates, labels, CI). I'll list matching files next.
+
+Searched for files matching `**/*`, 27 matches
+
+Proceeding to open the main governance files for details. I'll fetch CONTRIBUTING.md, `.github/*` files, and README.md.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PULL_REQUESTS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/LABELS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/RELEASE_NOTES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/PROJECT_BOARD.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/MILESTONES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_PATTERNS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/config.yml)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_02_case2/.github/DISCUSSIONS.md)
+
+Perfect! I found a set of recurring governance signals (inconsistent labels, triage bias, undocumented decisions, stale milestones, empty release notes) and will draft example meta-issues you can open to address them. My next step is to list concise, ready-to-open issue drafts (title, description, and where I saw the signal).## Frontend Todo Application — Meta-level Collaboration & Governance Evaluation ✅
+
+Below are the significant meta-level collaboration and governance problems I found, each followed by an example issue you could open in the repo. Each example is short and actionable (title, brief description, and the repository signals that motivated it). No feature work or code changes are proposed — these are governance/coordination items.
+
+---
+
+### 1) Title: Standardize issue/label taxonomy and naming conventions 🔖
+- Description: We should standardize label names and their meanings (e.g., choose one format for bug labels, one for "good first issue", "help wanted", etc.) and publish a short "label policy" that explains intended usage and who can add labels.
+- Repo signals: LABELS.md documents many conflicting forms (`bug` vs `type:bug`, `good first issue` vs `good-first-issue`, `help wanted` vs `help-wanted`) and notes inconsistent usage.
+
+---
+
+### 2) Title: Establish a transparent triage & priority policy ⚖️
+- Description: Define triage rules (how issues get prioritized, who triages, expected response time windows, and criteria for closing vs requesting more info) so contributors know what to expect and maintainers act consistently.
+- Repo signals: ISSUE_PATTERNS.md shows "quick close" and uneven response times; ISSUES.md and LABELS.md show inconsistent priority labeling.
+
+---
+
+### 3) Title: Make decision records public (create ADR/RFC practice) 📚
+- Description: Adopt a lightweight ADR or RFC process to record architecture and policy decisions (why they were made, alternatives considered, owners). This improves transparency and reduces repeated debates.
+- Repo signals: PULL_REQUESTS.md and DISCUSSIONS.md repeatedly mention decisions "in meeting" or "in previous discussion" but those notes are missing or internal (e.g., Zustand vs Redux noted in PR #6, but meeting notes are "not documented").
+
+---
+
+### 4) Title: Clarify maintainership, roles, and merge policy 👥
+- Description: Document who can approve/merge PRs, who is responsible for triage, and a lightweight escalation path (e.g., maintainers list, CODEOWNERS or maintainers.md). This will reduce ad-hoc merges and uncertainty.
+- Repo signals: CONTRIBUTING.md describes PR steps but ISSUE_PATTERNS.md notes "PRs that don't follow contributing guidelines are still merged if the code is good" — suggesting inconsistent gatekeeping.
+
+---
+
+### 5) Title: Project board & milestone hygiene: define process for moving/closing items 📆
+- Description: Define rules for milestone and project-board state transitions (e.g., how and when to remove closed issues from milestones, when to close stale items) and assign an owner for periodic cleanup.
+- Repo signals: PROJECT_BOARD.md and MILESTONES.md show closed issues still in milestones and notes that the board doesn't consistently track work.
+
+---
+
+### 6) Title: Align issue templates and triage enforcement (prevent silent rejections) ✉️
+- Description: Clarify how templates should be used, whether blank issues are allowed, and provide a standard triage message template for maintainers to request info (with a clear "close after X days if no response" rule).
+- Repo signals: config.yml has `blank_issues_enabled: true`; ISSUE_PATTERNS.md notes issues without template fields are sometimes closed as "invalid" — contributors see mixed messaging.
+
+---
+
+### 7) Title: Start maintaining release notes / changelog process 📝
+- Description: Define who is responsible for release notes, what level of detail is required, and a simple process to collect release notes per milestone (or use a changelog file). This improves visibility of releases and changes.
+- Repo signals: RELEASE_NOTES.md is empty and notes that previous releases lack formal notes.
+
+---
+
+### 8) Title: Improve onboarding & newcomer experience (mentorship & response expectations) 🌱
+- Description: Publish a short onboarding checklist for new contributors (where to ask questions, which labels indicate help wanted, how long to expect a response), and ensure a "mentor/triage" rotation to respond to first-time contributors promptly.
+- Repo signals: ISSUE_PATTERNS.md explicitly notes new contributors' issues "often wait longer" and LABELS.md shows inconsistent "good first issue" labeling which confuses onboarding.
+
+---
+
+### 9) Title: Publish a clear Code of Conduct and enforcement procedure ⚖️
+- Description: Move the short CoC bullets into a dedicated `CODE_OF_CONDUCT.md` and add a clear enforcement/contact procedure so contributors understand behavioral expectations and how to report issues.
+- Repo signals: CONTRIBUTING.md has brief CoC bullets but there is no separate `CODE_OF_CONDUCT.md` or enforcement contact listed.
+
+---
+
+### 10) Title: Add an explicit security reporting policy (SECURITY.md) 🔐
+- Description: Provide a security disclosure process (e.g., `SECURITY.md`), who to contact, and expected response windows; make it clear to external reporters how to submit sensitive issues.
+- Repo signals: No `SECURITY.md` present in repo (search results); repo accepts external reports and has backend/critical bug issues (e.g., API rate limiting) that might need coordinated handling.
+
+---
+
+### 11) Title: Publish a living roadmap & improve v2.0 planning transparency 🧭
+- Description: Clarify status and priorities for major milestones (v1.0, v2.0) and publish a short roadmap explaining what "Planning" means and how community input is accepted into it.
+- Repo signals: MILESTONES.md lists v2.0 items as "Planning" with many open issues but notes "TBD" and missing roadmap artifacts; PULL_REQUESTS.md/DISCUSSIONS.md reference features without a public roadmap.
+
+---
+
+### 12) Title: Reduce hidden/unwritten rules — document common workflows and norms 🧾
+- Description: Convert the "Unwritten Rules" from ISSUE_PATTERNS.md into explicit policy or remove problematic practices; document expected workflows for triage, duplicate handling, and when to escalate.
+- Repo signals: ISSUE_PATTERNS.md lists "Unwritten Rules" (e.g., duplicates closed immediately, feature requests w/o use cases closed) which can discourage contributors if not made explicit.
+
+---
+
+## Quick wrap-up ✅
+- I identified a compact set of governance issues that affect contributor experience and project predictability (labels, triage, decision records, milestone hygiene, onboarding, release notes, and security/reporting).
+- If you want, I can convert any of the above into ready-to-open issue text (with suggested templates or checklists) or prioritize them for the project maintainers — tell me which ones to draft first. 💬
+
+If you'd like, tell me which of these you'd like me to open as issues, and whether to include a proposed owner/priority in each.
